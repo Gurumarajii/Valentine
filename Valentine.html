@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Val?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Arial Black', Arial, sans-serif;
+  background: linear-gradient(to top, #020024, #090979, #ff0055);
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.screen {
+  display: none;
+  text-align: center;
+  padding: 20px;
+}
+
+.screen.active {
+  display: block;
+}
+
+img {
+  width: 260px;
+  border-radius: 20px;
+  box-shadow: 0 15px 30px rgba(0,0,0,.4);
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin: 20px 0;
+  font-weight: 900;
+}
+
+button {
+  padding: 15px 35px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+.proceed {
+  background: white;
+  color: #ff0055;
+}
+
+.yes {
+  background: #00c853;
+  color: white;
+}
+
+.no {
+  background: #ff1744;
+  color: white;
+}
+
+/* FIREWORKS */
+.firework {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: explode 1.8s ease-out forwards;
+}
+
+@keyframes explode {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(25); opacity: 0; }
+}
+
+/* I LOVE YOU TEXT */
+.love-text {
+  font-size: 3.2rem;
+  font-weight: 900;
+  margin-top: 30px;
+  animation: glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff4d6d;
+  }
+  to {
+    text-shadow: 0 0 25px #ffffff, 0 0 50px #ff4d6d;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="screen active" id="page1">
+  <img src="https://media.giphy.com/media/v6aOjy0Qo1fIA/giphy.gif">
+  <h1>❤️❤️</h1>
+  <button class="proceed" onclick="goToPage(2)">Proceed 💕</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="screen" id="page2">
+  <h1>WILL YOU BE MY VAL? 💖</h1>
+  <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+  <br><br>
+  <button class="yes" onclick="goToPage(3)">YES 😍</button>
+  <button class="no" onclick="teaseNo()">NO 😅</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="screen" id="page3">
+  <h1>🎆💖🎆</h1>
+  <div class="love-text">I LOVE YOU ❤️</div>
+</div>
+
+<script>
+function goToPage(page) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('page' + page).classList.add('active');
+
+  if (page === 3) {
+    bigFireworks();
+  }
+}
+
+function teaseNo() {
+  alert("😌 Nope… love has already won 💘");
+}
+
+function bigFireworks() {
+  let bursts = setInterval(() => {
+    for (let i = 0; i < 20; i++) {
+      let fw = document.createElement("div");
+      fw.className = "firework";
+      fw.style.background = `hsl(${Math.random()*360},100%,60%)`;
+      fw.style.left = Math.random() * window.innerWidth + "px";
+      fw.style.top = Math.random() * window.innerHeight * 0.6 + "px";
+      document.body.appendChild(fw);
+      setTimeout(() => fw.remove(), 1800);
+    }
+  }, 500);
+
+  setTimeout(() => clearInterval(bursts), 6000);
+}
+</script>
+
+</body>
+</html>
